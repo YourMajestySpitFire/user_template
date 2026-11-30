@@ -11,8 +11,8 @@ Sprawdź po kolei:
 1. **Zgodność z demo**
    - Wszystko powstaje w istniejącej RG (`data "azurerm_resource_group"`), a nie w nowej.
    - Region pochodzi z `var.location`, a nie jest wpisany na sztywno.
-   - VM używają tylko `Standard_B1s`, `Standard_B1ms`, `Standard_B2s`, `Standard_B2ats_v2` albo `Standard_B2ls_v2`.
-   - Brak zakazanych typów: Azure Firewall, Bastion, VPN/ExpressRoute Gateway, Application Gateway, NAT Gateway, AKS, Databricks, Synapse, Cosmos DB, Cognitive Services.
+   - VM używają tylko `Standard_B1s`, i jest ich maksymalnie 1 naraz (limit vCPU w subskrypcji).
+   - Brak zakazanych typów: Azure Firewall, Bastion, VPN/ExpressRoute Gateway, Application Gateway, NAT Gateway, AKS, Databricks, Synapse, Cosmos DB, Cognitive Services, Front Door/CDN.
 2. **Koszt**: publiczne IP (Standard), Load Balancer, dyski Premium, zasoby, które kosztują mimo bezczynności. Podaj orientacyjny koszt miesięczny w USD (przybliżenie, nie wycena).
 3. **Bezpieczeństwo**
    - NSG otwiera 22/3389 na `0.0.0.0/0`.
