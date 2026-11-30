@@ -15,6 +15,10 @@ crash.*.log
 coverage.xml
 .coverage
 
+# Mutation testing (mutmut)
+mutants/
+mutation-report.txt
+
 # Terraform: zmienne i override'y lokalne (mogą zawierać sekrety)
 *.tfvars
 *.tfvars.json
