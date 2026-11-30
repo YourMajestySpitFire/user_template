@@ -83,3 +83,5 @@ Dla Terraforma weryfikacją jest `fmt` + `validate` + `plan`. Jedyne testy to `p
 - `INSTRUKCJE.md` to instrukcja dla kursanta (setup, zasady, typowe błędy). Przy zmianie zasad demo aktualizuj
   ją razem z tym plikiem i z `.github/agents/tf-reviewer.agent.md` (reguły VM i lista zakazanych usług muszą być we
   wszystkich trzech takie same).
+
+ TEST TEST TEST
