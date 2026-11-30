@@ -50,7 +50,8 @@ terraform plan
 python3 scripts/check.py              # ruff + terraform fmt/validate (--fix naprawia formatowanie)
 ```
 
-Testów nie ma. Weryfikacją jest `fmt` + `validate` + `plan`.
+Dla Terraforma weryfikacją jest `fmt` + `validate` + `plan`. Jedyne testy to `pytest` dla `scripts/check.py`
+(`test/test_check.py`); CI uruchamia też `ruff check` i `ruff format --check` dla `scripts` i `test`.
 
 ## Architektura
 
@@ -80,5 +81,5 @@ Testów nie ma. Weryfikacją jest `fmt` + `validate` + `plan`.
   `workflows/cd.yaml` uruchamiany ręcznie (plan, potem apply za zatwierdzeniem w środowisku `production`).
   `workflows/codex-review.yaml` robi code review PR-a i bierze zasady z tego pliku.
 - `INSTRUKCJE.md` to instrukcja dla kursanta (setup, zasady, typowe błędy). Przy zmianie zasad demo aktualizuj
-  ją razem z tym plikiem i z `.github/agents/tf-reviewer.agent.md` (ten dopuszcza więcej rozmiarów VM niż `Standard_B1s`
-  i nie wymienia Front Door/CDN).
+  ją razem z tym plikiem i z `.github/agents/tf-reviewer.agent.md` (reguły VM i lista zakazanych usług muszą być we
+  wszystkich trzech takie same).
