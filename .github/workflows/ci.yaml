@@ -57,10 +57,67 @@ jobs:
           python-version: "3.11"
 
       - name: Install pytest
-        run: python -m pip install --quiet pytest
+        run: python -m pip install --quiet pytest pytest-cov
 
-      - name: Test
-        run: pytest
+      - name: Test with coverage
+        run: >
+          pytest --cov=scripts --cov-branch --cov-report=term-missing
+          --cov-report=xml:coverage.xml --cov-fail-under=80
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
+          if-no-files-found: warn
+
+  mutation:
+    name: mutation (mutmut)
+    needs: [pytest]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install mutmut
+        run: python -m pip install --quiet "mutmut>=3,<4" pytest
+
+      - name: Mutation tests
+        run: mutmut run
+
+      - name: Mutation score (min 60%)
+        env:
+          MIN_SCORE: "60"
+        shell: bash
+        run: |
+          mutmut export-cicd-stats
+          python - <<'PY' | tee mutation-report.txt
+          import json, os, sys
+
+          stats = json.load(open("mutants/mutmut-cicd-stats.json"))
+          total = stats["total"] - stats.get("skipped", 0)
+          killed = stats["killed"]
+          score = 100 * killed / total if total else 0.0
+          minimum = float(os.environ["MIN_SCORE"])
+          print(f"stats: {stats}")
+          print(f"Mutation score: {score:.1f}% ({killed}/{total}), minimum {minimum:.0f}%")
+          if score < minimum:
+              sys.exit(f"Mutation score {score:.1f}% is below {minimum:.0f}%")
+          PY
+
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report
+          path: |
+            mutation-report.txt
+            mutants/mutmut-cicd-stats.json
+          if-no-files-found: warn
 
   trivy:
     name: trivy config
